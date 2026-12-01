@@ -1,4 +1,5 @@
 const express = require("express");
+const cors = require("cors");
 const fs = require("fs");
 const path = require("path");
 
@@ -13,7 +14,9 @@ const load = () => { try { return JSON.parse(fs.readFileSync(DATA_FILE, "utf8"))
 const save = (todos) => fs.writeFileSync(DATA_FILE, JSON.stringify(todos, null, 2));
 
 const app = express();
+app.use(cors({ origin: ["https://raunak773.github.io"], methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"], allowedHeaders: ["Content-Type"] }));
 app.use(express.json());
+app.get("/api/health", (req, res) => res.json({ status: "ok", service: "docker-todo-api" }));
 app.use(express.static(path.join(__dirname, "public")));
 
 // READ all
