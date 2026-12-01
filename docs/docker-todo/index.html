@@ -36,7 +36,10 @@ footer{text-align:center;color:#98a2b3;font-size:11px;margin:25px 0 0}
 <div class="bottom"><span id="count">0 tasks</span><button class="clear" id="clear">Clear completed</button></div>
 </main><footer>Small steps add up. Keep going ✦</footer></div>
 <script>
-const $=id=>document.getElementById(id);\n// Replace this with your deployed Render API URL.\nconst API_BASE_URL = "https://backend-new-todo-api.onrender.com";\nlet demo=false,currentFilter="all",todos=[];
+const $=id=>document.getElementById(id);
+// Replace this with your deployed Render API URL.
+const API_BASE_URL = "https://backend-new-todo-api.onrender.com";
+let demo=false,currentFilter="all",todos=[];
 const api={
  async list(){if(!demo){try{const r=await fetch(API_BASE_URL + "/api/todos");if(r.ok&&(r.headers.get("content-type")||"").includes("json"))return await r.json()}catch(e){}demo=true;$("banner").style.display="block"}return JSON.parse(localStorage.getItem("todos")||"[]")},
  async create(title){if(!demo){const r=await fetch(API_BASE_URL + "/api/todos",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title})});if(r.ok)return;demo=true;$("banner").style.display="block"}const t=JSON.parse(localStorage.getItem("todos")||"[]");t.push({id:Date.now().toString(36),title,done:false});localStorage.setItem("todos",JSON.stringify(t))},
