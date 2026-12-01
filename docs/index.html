@@ -3,19 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Backend New | Course Portfolio</title>
+<title>Backend New | Coursework Portfolio</title>
 <style>
 :root{--navy:#14213d;--blue:#2457a7;--bg:#f4f7fb;--card:#fff;--muted:#5d6879}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--navy)}
-header{background:linear-gradient(135deg,#14213d,#2457a7);color:white;padding:52px 20px;text-align:center}
+header{background:linear-gradient(135deg,#14213d,#2457a7);color:white;padding:46px 20px;text-align:center}
 header h1{margin:0 0 10px;font-size:clamp(30px,5vw,46px)}header p{margin:0;color:#e3eaf5;font-size:16px}
-main{max-width:1000px;margin:34px auto;padding:0 18px 40px}
-.intro{text-align:center;margin-bottom:26px;color:var(--muted);line-height:1.6}
+main{max-width:1050px;margin:32px auto;padding:0 18px 42px}
+.intro{text-align:center;margin:0 auto 26px;max-width:720px;color:var(--muted);line-height:1.6}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:var(--card);padding:24px;border-radius:14px;box-shadow:0 5px 18px #14213d12;border:1px solid #e5eaf2}
-.card h2{margin:0 0 10px;font-size:21px}.card p{color:var(--muted);line-height:1.5;min-height:48px}
-a.button{display:inline-block;background:var(--blue);color:white;text-decoration:none;padding:11px 16px;border-radius:8px;font-weight:600}
-a.button:hover{background:#183f7b}.featured{border:2px solid #2457a7}
+.card{background:var(--card);padding:23px;border-radius:14px;box-shadow:0 5px 18px #14213d12;border:1px solid #e5eaf2}
+.card h2{margin:0 0 10px;font-size:21px}.card p{color:var(--muted);line-height:1.5;min-height:44px}
+a.button{display:inline-block;background:var(--blue);color:white;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;margin:3px 4px 3px 0}
+a.button:hover{background:#183f7b}.featured{border:2px solid var(--blue)}
+section.experiments{margin-top:28px;background:white;padding:24px;border-radius:14px;box-shadow:0 5px 18px #14213d12;border:1px solid #e5eaf2}
+.experiments h2{text-align:center;margin:0 0 8px}.experiments p{text-align:center;color:var(--muted);margin:0 0 18px}
+.exp-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px}
+.exp-links a{text-align:center;background:#edf3fc;color:var(--blue);padding:11px 8px;border-radius:8px;text-decoration:none;font-weight:600}
+.exp-links a:hover{background:#dce8fa}
 footer{text-align:center;color:var(--muted);padding:22px;font-size:13px}
 </style>
 </head>
@@ -25,28 +30,47 @@ footer{text-align:center;color:var(--muted);padding:22px;font-size:13px}
 <p>Coursework Portfolio · Assignments · Lab Experiments · Theory</p>
 </header>
 <main>
-<p class="intro">Welcome to the Backend New repository portfolio. Use the sections below to access the coursework and practical work.</p>
+<p class="intro">Welcome to the Backend New portfolio. Choose a section below to open assignments, practical experiments, theory notes, or the Docker Todo project.</p>
 <section class="grid">
 <article class="card">
 <h2>Assignments</h2>
-<p>Access assignment files, reports, and submitted work.</p>
-<a class="button" href="https://github.com/Raunak773/Backend_New/tree/main/assignment">View Assignments</a>
+<p>Access assignment instructions, files, reports, and submitted work.</p>
+<a class="button" href="https://github.com/Raunak773/Backend_New/tree/main/assignment">Open Assignments</a>
 </article>
 <article class="card">
-<h2>Lab Experiments</h2>
-<p>Browse practical exercises, experiment reports, and code.</p>
-<a class="button" href="https://github.com/Raunak773/Backend_New/tree/main/lab">View Lab Work</a>
+<h2>All Lab Experiments</h2>
+<p>Browse practical work and experiment reports from EXP 01 to EXP 13.</p>
+<a class="button" href="https://github.com/Raunak773/Backend_New/tree/main/lab">Open Lab Folder</a>
 </article>
 <article class="card">
 <h2>Theory</h2>
 <p>Open theory notes, explanations, and documentation.</p>
-<a class="button" href="https://github.com/Raunak773/Backend_New/tree/main/theory">View Theory</a>
+<a class="button" href="https://github.com/Raunak773/Backend_New/tree/main/theory">Open Theory</a>
 </article>
 <article class="card featured">
 <h2>Docker Todo App</h2>
-<p>Open the Docker Todo frontend hosted on GitHub Pages. Browser demo mode stores tasks locally.</p>
+<p>Open the Todo frontend hosted on GitHub Pages. Demo tasks are stored in this browser.</p>
 <a class="button" href="./docker-todo/">Open Docker Todo</a>
 </article>
+</section>
+<section class="experiments">
+<h2>Individual Experiment Links</h2>
+<p>Select any experiment to open its folder and report.</p>
+<div class="exp-links">
+<a href="https://github.com/Raunak773/Backend_New/tree/main/lab/exp01">EXP 01</a>
+<a href="https://github.com/Raunak773/Backend_New/tree/main/lab/exp02">EXP 02</a>
+<a href="https://github.com/Raunak773/Backend_New/tree/main/lab/exp03">EXP 03</a>
+<a href="https://github.com/Raunak773/Backend_New/tree/main/lab/exp04">EXP 04</a>
+<a href="https://github.com/Raunak773/Backend_New/tree/main/lab/exp05">EXP 05</a>
+<a href="https://github.com/Raunak773/Backend_New/tree/main/lab/exp06">EXP 06</a>
+<a href="https://github.com/Raunak773/Backend_New/tree/main/lab/exp07">EXP 07</a>
+<a href="https://github.com/Raunak773/Backend_New/tree/main/lab/exp08">EXP 08</a>
+<a href="https://github.com/Raunak773/Backend_New/tree/main/lab/exp09">EXP 09</a>
+<a href="https://github.com/Raunak773/Backend_New/tree/main/lab/exp10">EXP 10</a>
+<a href="https://github.com/Raunak773/Backend_New/tree/main/lab/exp11">EXP 11</a>
+<a href="https://github.com/Raunak773/Backend_New/tree/main/lab/exp12">EXP 12</a>
+<a href="https://github.com/Raunak773/Backend_New/tree/main/lab/exp13">EXP 13</a>
+</div>
 </section>
 </main>
 <footer>Backend New · GitHub Pages</footer>
