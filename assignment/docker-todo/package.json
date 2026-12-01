@@ -1,8 +1,13 @@
 {
   "name": "docker-todo",
-  "version": "1.0.0",
-  "description": "Todo app containerized with Docker",
+  "version": "1.0.1",
+  "description": "Todo app with Express REST API",
   "main": "server.js",
-  "scripts": { "start": "node server.js" },
-  "dependencies": { "express": "^4.19.2" }
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
 }
