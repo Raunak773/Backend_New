@@ -1,55 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FocusFlow | Todo App</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#182230;--muted:#718096;--blue:#4263eb;--line:#e8edf5;--paper:#fff;--bg:#f5f7fc;--green:#159b72}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 8%,#e6edff 0,transparent 32%),radial-gradient(circle at 90% 85%,#e5f7f1 0,transparent 28%),var(--bg);font-family:'DM Sans',sans-serif;color:var(--ink);padding:32px 18px}
-.shell{max-width:850px;margin:0 auto}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px}.brand{display:flex;align-items:center;gap:11px;font-family:Manrope,sans-serif;font-weight:800;font-size:18px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#5b7cfa,#354fce);display:grid;place-items:center;color:white;font-size:19px;box-shadow:0 7px 16px #4263eb40}.back{color:#52617a;text-decoration:none;font-size:13px;font-weight:700;background:#fff;padding:10px 14px;border:1px solid var(--line);border-radius:10px}.back:hover{color:var(--blue);border-color:#cbd5ff}
-.hero{margin-bottom:25px}.eyebrow{color:var(--blue);font-weight:800;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:10px}.hero h1{font:800 clamp(32px,5vw,45px)/1.12 Manrope,sans-serif;letter-spacing:-1.8px;margin:0 0 10px}.hero p{color:var(--muted);margin:0;font-size:15px}
-.panel{background:var(--paper);border:1px solid #e9edf5;border-radius:22px;padding:25px;box-shadow:0 18px 55px #293c6510}
-.banner{display:none;background:#fff8e7;color:#86621d;border:1px solid #f5e6bd;border-radius:12px;padding:12px 15px;font-size:13px;line-height:1.5;margin-bottom:18px}
-.add-row{display:flex;gap:10px;margin-bottom:22px}.add-row input{flex:1;min-width:0;border:1px solid #dfe5ef;border-radius:12px;padding:14px 16px;font:500 14px 'DM Sans';outline:none;background:#fbfcff;transition:.2s}.add-row input:focus{border-color:#8da2ff;box-shadow:0 0 0 4px #4263eb16;background:#fff}
-button{font:700 13px 'DM Sans';border:0;cursor:pointer;transition:transform .15s,filter .15s}button:active{transform:scale(.97)}.add-btn{padding:0 22px;border-radius:12px;background:var(--blue);color:white;box-shadow:0 7px 15px #4263eb30}.add-btn:hover{filter:brightness(1.08)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}.stat{background:#f7f9fe;border:1px solid #edf1f8;border-radius:13px;padding:13px 15px}.stat strong{display:block;font:800 22px Manrope,sans-serif}.stat span{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.8px}
-.progress-wrap{margin:0 0 25px}.progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:8px}.track{height:7px;background:#edf0f7;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#4263eb,#24b58a);border-radius:99px;transition:width .25s}
-.list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.list-head h2{font:800 17px Manrope;margin:0}.filters{display:flex;gap:5px;background:#f3f5fa;padding:4px;border-radius:10px}.filter{background:transparent;color:#7a8496;padding:7px 10px;border-radius:7px;font-size:11px}.filter.active{background:#fff;color:var(--blue);box-shadow:0 1px 5px #1c2a4518}
-ul{list-style:none;padding:0;margin:0}.task{display:flex;align-items:center;gap:12px;padding:14px 12px;border:1px solid var(--line);border-radius:13px;margin:9px 0;background:#fff;transition:.18s}.task:hover{border-color:#cbd5ff;transform:translateY(-1px);box-shadow:0 6px 16px #293c650b}.check{width:19px;height:19px;accent-color:var(--green);flex:none;cursor:pointer}.task-title{flex:1;min-width:0;font-size:14px;font-weight:600;overflow-wrap:anywhere}.task.done .task-title{text-decoration:line-through;color:#a0a8b5}.actions{display:flex;gap:6px}.small-btn{padding:8px 10px;border-radius:8px;background:#f0f3ff;color:#4b60bf;font-size:11px}.small-btn.delete{background:#fff0f0;color:#d34c59}.empty{text-align:center;padding:38px 15px;color:var(--muted)}.empty-icon{font-size:34px;margin-bottom:8px}.empty strong{display:block;color:#344054;margin-bottom:5px}.empty p{font-size:13px;margin:0}
-.bottom{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin-top:16px}.clear{background:transparent;color:#8a94a5;padding:5px}.clear:hover{color:#d34c59}
-footer{text-align:center;color:#98a2b3;font-size:11px;margin:25px 0 0}
-@media(max-width:560px){body{padding:20px 12px}.topbar{margin-bottom:34px}.panel{padding:17px;border-radius:17px}.stats{gap:7px}.stat{padding:11px 9px}.stat strong{font-size:19px}.stat span{font-size:9px}.list-head{align-items:flex-start;flex-direction:column}.task{gap:8px;padding:11px 8px}.small-btn{padding:8px}.add-btn{padding:0 16px}.hero h1{letter-spacing:-1px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docker Todo App</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f2f5; max-width: 560px; margin: 30px auto; padding: 0 15px; }
+    h1 { text-align: center; }
+    .banner { background: #fff3cd; padding: 8px 12px; border-radius: 6px; font-size: 13px; margin-bottom: 10px; display: none; }
+    .row { display: flex; gap: 8px; }
+    input[type=text] { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+    button { padding: 8px 12px; border: 0; border-radius: 6px; background: #0d6efd; color: #fff; cursor: pointer; }
+    button.del { background: #dc3545; } button.edit { background: #6c757d; }
+    ul { list-style: none; padding: 0; }
+    li { background: #fff; margin: 8px 0; padding: 10px; border-radius: 6px; display: flex; align-items: center; gap: 8px; box-shadow: 0 1px 3px #0002; }
+    li span { flex: 1; } li.done span { text-decoration: line-through; color: #888; }
+    #count { text-align: center; color: #555; font-size: 14px; }
+  </style>
 </head>
-<body><div class="shell">
-<nav class="topbar"><div class="brand"><div class="logo">✓</div> FocusFlow</div><a class="back" href="../">← Back to portfolio</a></nav>
-<header class="hero"><div class="eyebrow">Your day, in focus</div><h1>Make room for<br>what matters.</h1><p>A calmer way to plan your tasks and celebrate your progress.</p></header>
-<main class="panel">
-<div class="banner" id="banner">Demo mode: the server isn't connected, so tasks are saved in this browser only. Run your Docker container to use the real backend.</div>
-<form class="add-row" id="taskForm"><input type="text" id="title" placeholder="What needs to get done?" maxlength="160" autocomplete="off" aria-label="New task"><button class="add-btn" type="submit">＋ Add task</button></form>
-<div class="stats"><div class="stat"><strong id="total">0</strong><span>Total tasks</span></div><div class="stat"><strong id="remaining">0</strong><span>To do</span></div><div class="stat"><strong id="completed">0</strong><span>Completed</span></div></div>
-<div class="progress-wrap"><div class="progress-label"><span>Daily progress</span><span id="progressText">0%</span></div><div class="track"><div class="fill" id="progress"></div></div></div>
-<div class="list-head"><h2>Your tasks</h2><div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="active">Active</button><button class="filter" data-filter="done">Done</button></div></div>
-<ul id="list"></ul><div class="empty" id="empty"><div class="empty-icon">✦</div><strong>Nothing on your list yet</strong><p>Add your first task above and make today count.</p></div>
-<div class="bottom"><span id="count">0 tasks</span><button class="clear" id="clear">Clear completed</button></div>
-</main><footer>Small steps add up. Keep going ✦</footer></div>
+<body>
+  <h1>Todo App</h1>
+  <div class="banner" id="banner">Demo mode: no server found, so tasks are stored in this browser only. Run the Docker container to use the real backend.</div>
+  <div class="row"><input type="text" id="title" placeholder="Add a new task..."><button id="add">Add</button></div>
+  <ul id="list"></ul>
+  <p id="count"></p>
+
 <script>
-const $=id=>document.getElementById(id);
-const API_BASE_URL = "https://backend-new-todo-api.onrender.com";
-let demo=false,currentFilter="all",todos=[];
-const api={
- async list(){if(!demo){try{const r=await fetch(API_BASE_URL + "/api/todos");if(r.ok&&(r.headers.get("content-type")||"").includes("json"))return await r.json()}catch(e){}demo=true;$("banner").style.display="block"}return JSON.parse(localStorage.getItem("todos")||"[]")},
- async create(title){if(!demo){const r=await fetch(API_BASE_URL + "/api/todos",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title})});if(r.ok)return;demo=true;$("banner").style.display="block"}const t=JSON.parse(localStorage.getItem("todos")||"[]");t.push({id:Date.now().toString(36),title,done:false});localStorage.setItem("todos",JSON.stringify(t))},
- async update(id,body){if(!demo){const r=await fetch(API_BASE_URL + "/api/todos/"+id,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});if(r.ok)return;demo=true;$("banner").style.display="block"}const t=JSON.parse(localStorage.getItem("todos")||"[]");const item=t.find(x=>String(x.id)===String(id));if(item)Object.assign(item,body);localStorage.setItem("todos",JSON.stringify(t))},
- async remove(id){if(!demo){const r=await fetch(API_BASE_URL + "/api/todos/"+id,{method:"DELETE"});if(r.ok)return;demo=true;$("banner").style.display="block"}localStorage.setItem("todos",JSON.stringify(JSON.parse(localStorage.getItem("todos")||"[]").filter(x=>String(x.id)!==String(id))))}
+const $ = id => document.getElementById(id);
+let demo = false;
+
+// Storage layer: real API (Docker) or localStorage fallback (GitHub Pages demo)
+const api = {
+  async list() {
+    if (!demo) {
+      try { const r = await fetch("api/todos"); if (r.ok && (r.headers.get("content-type") || "").includes("json")) return r.json(); } catch (e) {}
+      demo = true; $("banner").style.display = "block";
+    }
+    return JSON.parse(localStorage.getItem("todos") || "[]");
+  },
+  async create(title) {
+    if (!demo) return fetch("api/todos", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title }) });
+    const t = JSON.parse(localStorage.getItem("todos") || "[]"); t.push({ id: Date.now().toString(36), title, done: false }); localStorage.setItem("todos", JSON.stringify(t));
+  },
+  async update(id, body) {
+    if (!demo) return fetch("api/todos/" + id, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const t = JSON.parse(localStorage.getItem("todos") || "[]"); Object.assign(t.find(x => x.id === id), body); localStorage.setItem("todos", JSON.stringify(t));
+  },
+  async remove(id) {
+    if (!demo) return fetch("api/todos/" + id, { method: "DELETE" });
+    localStorage.setItem("todos", JSON.stringify(JSON.parse(localStorage.getItem("todos") || "[]").filter(x => x.id !== id)));
+  }
 };
-function element(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
-async function render(){todos=await api.list();const total=todos.length,done=todos.filter(t=>t.done).length,left=total-done,pct=total?Math.round(done/total*100):0;$("total").textContent=total;$("remaining").textContent=left;$("completed").textContent=done;$("progress").style.width=pct+"%";$("progressText").textContent=pct+"%";$("count").textContent=total+" task"+(total===1?"":"s");$("clear").style.visibility=done?"visible":"hidden";
-const list=$("list");list.replaceChildren();const shown=todos.filter(t=>currentFilter==="all"||(currentFilter==="active"?!t.done:t.done));$("empty").style.display=shown.length?"none":"block";if(!shown.length){$("empty").querySelector("strong").textContent=total?(currentFilter==="active"?"All caught up!": "No completed tasks yet"):"Nothing on your list yet";$("empty").querySelector("p").textContent=total?"Try another filter or add a new task.":"Add your first task above and make today count."}
-shown.forEach(t=>{const li=element("li","task"+(t.done?" done":""));const cb=element("input","check");cb.type="checkbox";cb.checked=!!t.done;cb.setAttribute("aria-label","Mark task complete");cb.onchange=async()=>{await api.update(t.id,{done:cb.checked});render()};const title=element("span","task-title",t.title);const actions=element("div","actions");const edit=element("button","small-btn","Edit");edit.onclick=async()=>{const v=prompt("Edit task:",t.title);if(v!==null&&v.trim()){await api.update(t.id,{title:v.trim()});render()}};const del=element("button","small-btn delete","Delete");del.onclick=async()=>{await api.remove(t.id);render()};actions.append(edit,del);li.append(cb,title,actions);list.append(li)})}
-$("taskForm").addEventListener("submit",async e=>{e.preventDefault();const v=$("title").value.trim();if(!v){$("title").focus();return}await api.create(v);$("title").value="";await render();$("title").focus()});
-document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{currentFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()}));
-$("clear").onclick=async()=>{for(const t of todos.filter(x=>x.done))await api.remove(t.id);render()};render();
-</script></body></html>
+
+async function render() {
+  const todos = await api.list();
+  $("list").innerHTML = "";
+  todos.forEach(t => {
+    const li = document.createElement("li"); if (t.done) li.className = "done";
+    li.innerHTML = '<input type="checkbox"><span></span><button class="edit">Edit</button><button class="del">Delete</button>';
+    li.querySelector("span").textContent = t.title;
+    const cb = li.querySelector("input"); cb.checked = t.done;
+    cb.onchange = async () => { await api.update(t.id, { done: cb.checked }); render(); };
+    li.querySelector(".edit").onclick = async () => { const n = prompt("Edit task:", t.title); if (n && n.trim()) { await api.update(t.id, { title: n }); render(); } };
+    li.querySelector(".del").onclick = async () => { await api.remove(t.id); render(); };
+    $("list").appendChild(li);
+  });
+  $("count").textContent = todos.filter(t => !t.done).length + " of " + todos.length + " tasks remaining";
+}
+async function add() { const v = $("title").value.trim(); if (!v) return; await api.create(v); $("title").value = ""; render(); }
+$("add").onclick = add;
+$("title").addEventListener("keydown", e => { if (e.key === "Enter") add(); });
+render();
+</script>
+</body>
+</html>
