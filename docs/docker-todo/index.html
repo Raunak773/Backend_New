@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docker Todo App</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f2f5; max-width: 560px; margin: 30px auto; padding: 0 15px; }
+    h1 { text-align: center; }
+    .banner { background: #fff3cd; padding: 8px 12px; border-radius: 6px; font-size: 13px; margin-bottom: 10px; display: none; }
+    .row { display: flex; gap: 8px; }
+    input[type=text] { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+    button { padding: 8px 12px; border: 0; border-radius: 6px; background: #0d6efd; color: #fff; cursor: pointer; }
+    button.del { background: #dc3545; } button.edit { background: #6c757d; }
+    ul { list-style: none; padding: 0; }
+    li { background: #fff; margin: 8px 0; padding: 10px; border-radius: 6px; display: flex; align-items: center; gap: 8px; box-shadow: 0 1px 3px #0002; }
+    li span { flex: 1; } li.done span { text-decoration: line-through; color: #888; }
+    #count { text-align: center; color: #555; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Todo App</h1>
+  <div class="banner" id="banner">Demo mode: no server found, so tasks are stored in this browser only. Run the Docker container to use the real backend.</div>
+  <div class="row"><input type="text" id="title" placeholder="Add a new task..."><button id="add">Add</button></div>
+  <ul id="list"></ul>
+  <p id="count"></p>
+
+<script>
+const $ = id => document.getElementById(id);
+let demo = false;
+
+// Storage layer: real API (Docker) or localStorage fallback (GitHub Pages demo)
+const api = {
+  async list() {
+    if (!demo) {
+      try { const r = await fetch("api/todos"); if (r.ok && (r.headers.get("content-type") || "").includes("json")) return r.json(); } catch (e) {}
+      demo = true; $("banner").style.display = "block";
+    }
+    return JSON.parse(localStorage.getItem("todos") || "[]");
+  },
+  async create(title) {
+    if (!demo) return fetch("api/todos", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title }) });
+    const t = JSON.parse(localStorage.getItem("todos") || "[]"); t.push({ id: Date.now().toString(36), title, done: false }); localStorage.setItem("todos", JSON.stringify(t));
+  },
+  async update(id, body) {
+    if (!demo) return fetch("api/todos/" + id, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const t = JSON.parse(localStorage.getItem("todos") || "[]"); Object.assign(t.find(x => x.id === id), body); localStorage.setItem("todos", JSON.stringify(t));
+  },
+  async remove(id) {
+    if (!demo) return fetch("api/todos/" + id, { method: "DELETE" });
+    localStorage.setItem("todos", JSON.stringify(JSON.parse(localStorage.getItem("todos") || "[]").filter(x => x.id !== id)));
+  }
+};
+
+async function render() {
+  const todos = await api.list();
+  $("list").innerHTML = "";
+  todos.forEach(t => {
+    const li = document.createElement("li"); if (t.done) li.className = "done";
+    li.innerHTML = '<input type="checkbox"><span></span><button class="edit">Edit</button><button class="del">Delete</button>';
+    li.querySelector("span").textContent = t.title;
+    const cb = li.querySelector("input"); cb.checked = t.done;
+    cb.onchange = async () => { await api.update(t.id, { done: cb.checked }); render(); };
+    li.querySelector(".edit").onclick = async () => { const n = prompt("Edit task:", t.title); if (n && n.trim()) { await api.update(t.id, { title: n }); render(); } };
+    li.querySelector(".del").onclick = async () => { await api.remove(t.id); render(); };
+    $("list").appendChild(li);
+  });
+  $("count").textContent = todos.filter(t => !t.done).length + " of " + todos.length + " tasks remaining";
+}
+async function add() { const v = $("title").value.trim(); if (!v) return; await api.create(v); $("title").value = ""; render(); }
+$("add").onclick = add;
+$("title").addEventListener("keydown", e => { if (e.key === "Enter") add(); });
+render();
+</script>
+</body>
+</html>
