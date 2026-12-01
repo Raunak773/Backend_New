@@ -1,0 +1,4 @@
+[
+  { "id": "sample1", "title": "Learn Docker basics", "done": true, "createdAt": "2026-01-01T10:00:00.000Z" },
+  { "id": "sample2", "title": "Build the todo image", "done": false, "createdAt": "2026-01-01T10:05:00.000Z" }
+]

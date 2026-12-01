@@ -1,0 +1,10 @@
+node_modules
+npm-debug.log
+docker-data
+.git
+.gitignore
+.DS_Store
+.env
+README.md
+Dockerfile
+.dockerignore
