@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: backend-new-todo-api
+    runtime: node
+    plan: free
+    rootDir: assignment/docker-todo
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /tmp/todo-data
